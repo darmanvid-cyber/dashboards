@@ -3,7 +3,7 @@
 # Uso: bash publicar.sh ["mensaje"]      (lee enlaces.tsv: slug <TAB> token <TAB> origen)
 cd "$(dirname "$0")" || exit 1
 python3 generar_portal.py
-python3 generar_portal.py catalogo_areas.json ../dashboards_codigo_areas.txt portal_areas.html
+python3 generar_portal.py catalogo_areas.json ../dashboards_codigo_areas.txt portal_areas.html gate
 PORTAL_AREAS=$(awk -F"\t" '$1=="portal-areas"{print $2}' enlaces.tsv)
 PORTAL=$(awk -F"\t" '$1=="portal"{print $2}' enlaces.tsv)
 while IFS=$'\t' read -r slug token src; do
