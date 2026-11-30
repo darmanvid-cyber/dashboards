@@ -20,6 +20,7 @@ PY
   python3 poner_version.py --version 3.0 "$token/index.html" >/dev/null
   case "$slug" in portal|portal-areas) ;; integra-*) [ "$slug" != "integra" ] && python3 poner_volver.py "../$PORTAL_AREAS/" "$token/index.html" >/dev/null || python3 poner_volver.py "../$PORTAL/" "$token/index.html" >/dev/null ;; *) python3 poner_volver.py "../$PORTAL/" "$token/index.html" >/dev/null ;; esac
   python3 -c "import json,sys;sys.exit(0 if sys.argv[1] in json.load(open('catalogo.json'))['abiertos'] else 1)" "$slug" || { CF=../dashboards_codigo.txt; X=$(awk -F"\t" -v s="$slug" '$1==s{print $2}' ../dashboards_codigos_por_dash.tsv 2>/dev/null | tr -d "\r"); [ -n "$X" ] && { printf "%s" "$X" > /tmp/.cod_$$; CF=/tmp/.cod_$$; }; python3 cifrar.py "$CF" "$token/index.html" "$token/index.html"; rm -f /tmp/.cod_$$; }
+  case "$slug" in portal|portal-areas) ;; *) python3 poner_guardia.py "$PORTAL" "$PORTAL_AREAS" "$token/index.html" >/dev/null ;; esac
 done < enlaces.tsv
 printf 'User-agent: *\nDisallow: /\n' > robots.txt
 touch .nojekyll
