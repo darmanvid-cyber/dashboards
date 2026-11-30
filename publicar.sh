@@ -3,6 +3,8 @@
 # Uso: bash publicar.sh ["mensaje"]      (lee enlaces.tsv: slug <TAB> token <TAB> origen)
 cd "$(dirname "$0")" || exit 1
 python3 generar_portal.py
+python3 generar_portal.py catalogo_areas.json ../dashboards_codigo_areas.txt portal_areas.html
+PORTAL_AREAS=$(awk -F"\t" '$1=="portal-areas"{print $2}' enlaces.tsv)
 PORTAL=$(awk -F"\t" '$1=="portal"{print $2}' enlaces.tsv)
 while IFS=$'\t' read -r slug token src; do
   [ -f "$src" ] || { echo "FALTA: $src"; continue; }
@@ -16,7 +18,7 @@ if 'name="robots"' not in s:
 open(sys.argv[2], 'w', encoding='utf-8').write(s)
 PY
   python3 poner_version.py --version 3.0 "$token/index.html" >/dev/null
-  [ "$slug" != "portal" ] && python3 poner_volver.py "../$PORTAL/" "$token/index.html" >/dev/null
+  case "$slug" in portal|portal-areas) ;; integra-*) [ "$slug" != "integra" ] && python3 poner_volver.py "../$PORTAL_AREAS/" "$token/index.html" >/dev/null || python3 poner_volver.py "../$PORTAL/" "$token/index.html" >/dev/null ;; *) python3 poner_volver.py "../$PORTAL/" "$token/index.html" >/dev/null ;; esac
   python3 -c "import json,sys;sys.exit(0 if sys.argv[1] in json.load(open('catalogo.json'))['abiertos'] else 1)" "$slug" || { CF=../dashboards_codigo.txt; X=$(awk -F"\t" -v s="$slug" '$1==s{print $2}' ../dashboards_codigos_por_dash.tsv 2>/dev/null | tr -d "\r"); [ -n "$X" ] && { printf "%s" "$X" > /tmp/.cod_$$; CF=/tmp/.cod_$$; }; python3 cifrar.py "$CF" "$token/index.html" "$token/index.html"; rm -f /tmp/.cod_$$; }
 done < enlaces.tsv
 printf 'User-agent: *\nDisallow: /\n' > robots.txt
