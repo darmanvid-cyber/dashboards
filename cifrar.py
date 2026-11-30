@@ -4,14 +4,28 @@ Uso: python3 cifrar.py <codigo_file> <html_in> <html_out>      |  como módulo: 
 import sys, os, base64, hashlib
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 IT=200000
+_MF=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","dashboards_codigo_master.txt")
+try: MASTER=open(_MF,encoding="utf-8").read().strip()
+except Exception: MASTER=""
 def enc(data: bytes, code: str) -> str:
-    salt=os.urandom(16); iv=os.urandom(12)
-    key=hashlib.pbkdf2_hmac("sha256",code.encode(),salt,IT,32)
-    return base64.b64encode(salt+iv+AESGCM(key).encrypt(iv,data,None)).decode()
-JS='''async function dec(code,b){const d=Uint8Array.from(atob(b),c=>c.charCodeAt(0)),salt=d.slice(0,16),iv=d.slice(16,28),ct=d.slice(28);
+    """Cifra con clave de contenido aleatoria K; K se envuelve con la clave propia y con la maestra (si existe)."""
+    import json
+    K=os.urandom(32); iv=os.urandom(12)
+    d=base64.b64encode(iv+AESGCM(K).encrypt(iv,data,None)).decode()
+    w=[]
+    for c in [code]+([MASTER] if MASTER and MASTER!=code else []):
+        salt=os.urandom(16); iv2=os.urandom(12)
+        key=hashlib.pbkdf2_hmac("sha256",c.encode(),salt,IT,32)
+        w.append(base64.b64encode(salt+iv2+AESGCM(key).encrypt(iv2,K,None)).decode())
+    return base64.b64encode(json.dumps({"d":d,"w":w}).encode()).decode()
+JS='''async function dec(code,b){const o=JSON.parse(atob(b)),u=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+for(const w of o.w){try{const d=u(w),salt=d.slice(0,16),iv=d.slice(16,28),ct=d.slice(28);
 const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:%d,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
-return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv},key,ct));}''' % IT
+const K=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,ct);
+const x=u(o.d),ck=await crypto.subtle.importKey("raw",K,"AES-GCM",false,["decrypt"]);
+return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:x.slice(0,12)},ck,x.slice(12)));}catch(e){}}
+throw new Error("x");}''' % IT
 def wrapper(b64: str) -> str:
     return '''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Acceso protegido</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e1913;color:#eef1ee;font:15px system-ui,sans-serif}

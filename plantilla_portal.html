@@ -85,10 +85,14 @@ function draw(){const s=q.toLowerCase();
 let pend=null;
 let OPEN={};try{OPEN=JSON.parse(sessionStorage.getItem("areacodes")||"{}")}catch(e){}
 const unlocked=c=>{if(D.gate)return !!(c&&OPEN[c.href]);try{return !!sessionStorage.getItem("dashcode")}catch(e){return false}};
-async function dec(code,b){const d=Uint8Array.from(atob(b),c=>c.charCodeAt(0)),salt=d.slice(0,16),iv=d.slice(16,28),ct=d.slice(28);
- const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
- const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:200000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
- return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv},key,ct));}
+async function dec(code,b){const o=JSON.parse(atob(b)),u=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+for(const w of o.w){try{const d=u(w),salt=d.slice(0,16),iv=d.slice(16,28),ct=d.slice(28);
+const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:200000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+const K=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,ct);
+const x=u(o.d),ck=await crypto.subtle.importKey("raw",K,"AES-GCM",false,["decrypt"]);
+return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:x.slice(0,12)},ck,x.slice(12)));}catch(e){}}
+throw new Error("x");}
 async function tryCode(){const v=$("cod").value;$("er").textContent="Verificando…";
  if(D.gate){let n=0;for(const c of D.items){if(!c.verif||OPEN[c.href])continue;try{if(await dec(v,c.verif)==="ok"){OPEN[c.href]=v;n++}}catch(e){}}
   if(!n){$("er").textContent="Código incorrecto";return}
@@ -102,7 +106,11 @@ $("ok").onclick=tryCode;$("cod").onkeydown=e=>{if(e.key==="Enter")tryCode()};$("
 $("q").oninput=e=>{q=e.target.value;draw()};$("bg").onclick=()=>$("side").classList.toggle("open");
 $("theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark";};
 menu();draw();
-if(D.gate&&!Object.keys(OPEN).length){pend=null;$("er").textContent="";$("mod").classList.add("on");setTimeout(()=>$("cod").focus(),50)}
+if(D.gate&&!Object.keys(OPEN).length){
+ (async()=>{let sc=null;try{sc=sessionStorage.getItem("dashcode")}catch(e){}
+  if(sc){let n=0;for(const c of D.items){try{if(c.verif&&await dec(sc,c.verif)==="ok"){OPEN[c.href]=sc;n++}}catch(e){}}
+   if(n){try{sessionStorage.setItem("areacodes",JSON.stringify(OPEN))}catch(e){}draw();return}}
+  pend=null;$("er").textContent="";$("mod").classList.add("on");setTimeout(()=>$("cod").focus(),50)})()}
 (function(){const c=$("snow"),x=c.getContext("2d");if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 let W,H,F=[];const N=70;
 function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);
