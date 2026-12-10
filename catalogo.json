@@ -66,6 +66,12 @@
    "titulo": "Renta 2026",
    "desc": "Provisión de renta 2026: a cargo, a pagar y anticipos.",
    "tag": "Acumulado"
+  },
+  "soporte-operativo": {
+   "area": "Otros",
+   "titulo": "Soporte Operativo · Costos y gastos 2026",
+   "desc": "Ingresos, costos y gastos reales por mes, cuenta, tercero y cliente (sin presupuesto).",
+   "tag": "Acumulado"
   }
  },
  "abiertos": [
