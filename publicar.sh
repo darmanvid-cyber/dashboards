@@ -2,11 +2,14 @@
 # Copia los dashboards más recientes a carpetas con nombre aleatorio y los sube a GitHub Pages.
 # Uso: bash publicar.sh ["mensaje"]      (lee enlaces.tsv: slug <TAB> token <TAB> origen)
 cd "$(dirname "$0")" || exit 1
+ONLY="${*:2}"
 python3 generar_portal.py
 python3 generar_portal.py catalogo_areas.json ../dashboards_codigo_areas.txt portal_areas.html gate
 PORTAL_AREAS=$(awk -F"\t" '$1=="portal-areas"{print $2}' enlaces.tsv)
 PORTAL=$(awk -F"\t" '$1=="portal"{print $2}' enlaces.tsv)
 while IFS=$'\t' read -r slug token src; do
+  # solo los dashes pedidos: bash publicar.sh "mensaje" slug1 slug2  (sin slugs = todos)
+  [ -n "$ONLY" ] && case " $ONLY " in *" $slug "*) ;; *) continue;; esac
   [ -f "$src" ] || { echo "FALTA: $src"; continue; }
   mkdir -p "$token"
   # noindex: que Google no lo indexe aunque alguien publique el enlace
