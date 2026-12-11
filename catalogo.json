@@ -72,6 +72,12 @@
    "titulo": "Soporte Operativo · Costos y gastos 2026",
    "desc": "Ingresos, costos y gastos reales por mes, cuenta, tercero y cliente (sin presupuesto).",
    "tag": "Acumulado"
+  },
+  "calendario-tributario-2027": {
+   "area": "Renta e impuestos",
+   "titulo": "Calendario Tributario 2027",
+   "desc": "Vencimientos y presentación de impuestos nacionales y de 56 municipios: ReteICA, autorretención, ICA, exógena.",
+   "tag": "Calendario"
   }
  },
  "abiertos": [
