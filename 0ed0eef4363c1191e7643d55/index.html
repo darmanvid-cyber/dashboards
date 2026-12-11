@@ -116,6 +116,37 @@ ol{margin:8px 0 0;padding-left:20px}
 .leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
 #msg{font-size:12px;color:var(--ink2)}
 #occm-tb tr.alr td{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}#occm-tb tr.alr td:first-child{box-shadow:inset 3px 0 var(--bad)}.alb{background:var(--bad);color:#fff;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700;white-space:nowrap}
+
+/* --- estilo verde (como Validación de Tarifas y Flota) --- */
+:root{--page:#f2f2f2;--surface:#fff;--grid:#e3e3e3;--axis:#d4d4d4;--s1:#2f7a3e;--s2:#e97132;--s3:#6fbe44;--brand:#1d4d2f;--title:#1d4d2f;--accent:#6fbe44}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#141614;--surface:#1f211f;--grid:#333633;--axis:#404440;--s1:#4f9e4a;--s2:#f0895a;--s3:#9bd97a;--title:#9bd97a}}
+:root[data-theme="dark"]{--page:#141614;--surface:#1f211f;--grid:#333633;--axis:#404440;--s1:#4f9e4a;--s2:#f0895a;--s3:#9bd97a;--title:#9bd97a}
+body{overflow-x:clip}
+.wrap{padding-top:0}
+header{background:var(--brand);color:#fff;margin:0 calc(50% - 50vw) 16px;padding:26px max(24px,calc(50vw - 624px)) 22px;align-items:center}
+header h1{font-size:30px;line-height:1.2}
+header .sub{color:#cfe8c4;font-size:15px;margin-top:6px}
+header .btn,header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+header .btn.primary{background:var(--accent);border-color:var(--accent);color:#10301c}
+header .btn:hover,header button:hover{border-color:#fff}
+.card{padding:18px 20px}
+.card h2{font-size:17px;color:var(--title)}
+.grid,.card{margin-bottom:14px}.grid>.card{margin-bottom:0}
+.tabs{gap:8px;border-bottom:1px solid var(--grid);background:var(--surface);border-radius:12px 12px 0 0;padding:0 10px}
+.tabs button,.tabs button.on{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:14px 14px 11px;font-weight:600;color:var(--ink2)}
+.tabs button.on{color:var(--title);border-bottom-color:var(--accent)}
+button.primary{background:var(--brand);border-color:var(--brand)}
+.filters button{border-radius:999px}
+.kpi .l{text-transform:uppercase;font-size:11.5px;letter-spacing:.3px}
+.kpi .v{font-size:30px;color:var(--title);margin:4px 0}
+.flow .b{padding:12px 14px}
+.flow .b .l{text-transform:uppercase}
+.flow .b .v{font-size:24px;color:var(--title)}
+.flow .b.k,.kpi.hero{background:var(--brand);border-color:var(--brand);color:#fff}
+.flow .b.k .l,.flow .b.k .v,.kpi.hero .l,.kpi.hero .v{color:#fff}
+.flow .b.k .d,.kpi.hero .d{color:#cfe8c4}
+@media (max-width:600px){header{padding:18px 16px}header h1{font-size:22px}}
+@media print{header{margin:0 0 12px}}
 </style>
 </head>
 <body>
@@ -851,7 +882,7 @@ $("mqClr").onclick=()=>{$("mqIn").value="";$("mqOut").innerHTML="";$("mqIn").foc
   });
 })();
 </script>
-<!--dash-version--><div id="dash-version" aria-hidden="true" style="position:fixed;left:8px;bottom:5px;z-index:9999;font:10px/1 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.02em;color:inherit;opacity:.5;pointer-events:none;user-select:none">® DN · v3.0</div><!--/dash-version--><!--portal-back--><a id="portal-back" href="../0be491a970b09ab716714574/" style="position:fixed;right:10px;bottom:10px;z-index:9999;padding:7px 12px;border-radius:999px;background:#2a78d6;color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Dashboards</a><!--/portal-back--><!--navidad--><script>(function(){if(document.getElementById("nav-snow"))return;
+<!--dash-version--><div id="dash-version" aria-hidden="true" style="position:fixed;left:8px;bottom:5px;z-index:9999;font:10px/1 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.02em;color:inherit;opacity:.5;pointer-events:none;user-select:none">® DN · v3.0</div><!--/dash-version--><!--navidad--><script>(function(){if(document.getElementById("nav-snow"))return;
 var c=document.createElement("canvas");c.id="nav-snow";c.setAttribute("aria-hidden","true");
 c.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9998";document.body.appendChild(c);
 var st=document.createElement("style");st.textContent="@media print{#nav-snow,.nav-hat{display:none!important}}";document.head.appendChild(st);
@@ -866,5 +897,5 @@ var x=c.getContext("2d"),W,H,F=[];function rs(){W=c.width=innerWidth;H=c.height=
 for(var i=0;i<70;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.8,v:Math.random()*.5+.25,s:Math.random()*6.28,a:Math.random()*.35+.15});
 (function t(){x.clearRect(0,0,W,H);F.forEach(function(f){f.y+=f.v;f.s+=.01;f.x+=Math.sin(f.s)*.35;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}
 x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle="rgba(150,190,240,"+(f.a+.2)+")";x.shadowColor="rgba(160,190,255,.5)";x.shadowBlur=3;x.fill()});requestAnimationFrame(t)})();
-})();</script><!--/navidad--></body>
+})();</script><!--/navidad--><!--portal-back--><a id="portal-back" href="../0be491a970b09ab716714574/" style="position:fixed;right:10px;bottom:10px;z-index:9999;padding:7px 12px;border-radius:999px;background:#2a78d6;color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Dashboards</a><!--/portal-back--></body>
 </html>
