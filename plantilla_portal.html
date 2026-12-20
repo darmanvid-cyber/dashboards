@@ -1,87 +1,71 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboards · Logística Integra</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700&display=swap">
 <style>
-:root{--bg:#f3f4f7;--card:#fff;--ink:#14171c;--ink2:#555b66;--muted:#8b919c;--line:#e6e8ee;--acc:#5fa01f;--acc2:#7cc22b;--accsoft:#eaf5dc;--side:#0e1913;--side2:#16251c;--shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.06)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f0d;--card:#151b18;--ink:#eef1ee;--ink2:#b3bab5;--muted:#7f8984;--line:#232c27;--accsoft:#1d2c14;--shadow:none}}
-:root[data-theme="dark"]{--bg:#0b0f0d;--card:#151b18;--ink:#eef1ee;--ink2:#b3bab5;--muted:#7f8984;--line:#232c27;--accsoft:#1d2c14;--shadow:none}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
-.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
-aside{background:radial-gradient(circle at 20% 0,#1b3324 0,var(--side) 55%);color:#e9efe9;padding:18px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
-.brand{display:flex;justify-content:center;align-items:center;padding:12px 12px 16px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:14px}
-.lw{position:relative;width:100%;max-width:236px;background:#f6f8f3;border-radius:16px;padding:10px 8px 6px;overflow:visible}.lg{width:100%;display:block}.hat.h2{left:15%;top:14%;width:10%;transform:rotate(-12deg)}.hat{position:absolute;left:56%;top:6%;width:16%;transform:rotate(10deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--acc2),#2f7d32);display:grid;place-items:center;font-weight:800;color:#0e1913;font-size:20px}
-.brand b{display:block;letter-spacing:.14em;font-size:13px}.brand span{font-size:11px;color:#9fb3a5;letter-spacing:.08em}
-.sec{font-size:11px;letter-spacing:.16em;color:#7e9486;padding:10px 12px 6px}
-nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:#dfe8e0;font:inherit;font-size:15px;padding:11px 12px;border-radius:12px;cursor:pointer;margin-bottom:2px}
-nav button:hover{background:rgba(255,255,255,.06)}nav button.on{background:rgba(124,194,43,.16);color:#fff;box-shadow:inset 3px 0 0 var(--acc2)}
-nav .ic{width:22px;text-align:center}nav .n{margin-left:auto;background:#f0a21a;color:#2b1c00;font-weight:700;font-size:12px;border-radius:999px;padding:1px 9px}
-nav button.on .n{background:var(--acc2);color:#0e1913}
-.side-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);padding-top:12px;font-size:12px;color:#8ea396}
-.date{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.05);border-radius:12px;padding:9px 12px;margin-bottom:10px}
-.ver{text-align:center;letter-spacing:.14em;font-weight:700;color:#6f8577;font-size:11px}
-main{padding:0 0 40px;min-width:0}
-.top{display:flex;align-items:center;gap:12px;background:var(--card);border-bottom:1px solid var(--line);padding:14px 28px;position:sticky;top:0;z-index:5}
-.top .t1{font-size:12px;letter-spacing:.12em;color:var(--muted)}.top .t2{font-size:19px;font-weight:700;letter-spacing:.02em}
-.top .sp{flex:1}
-.pill{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-family:inherit}
-.pill.ok{background:var(--accsoft);color:var(--acc);border-color:transparent}
-.search{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 14px;font:inherit;min-width:230px}
-.burger{display:none}
-.in{padding:28px}
-h1{font-size:34px;margin:0;letter-spacing:-.02em}.sub{color:var(--ink2);margin:4px 0 22px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:22px}
-.box h3{margin:0 0 4px;font-size:18px}.box p{margin:0 0 12px;color:var(--ink2)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px;font:inherit;font-size:15px;cursor:pointer}
-.chips button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
-h2.a{font-size:13px;letter-spacing:.14em;color:var(--muted);margin:26px 0 12px;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-a.card{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;color:inherit;text-decoration:none;box-shadow:var(--shadow);position:relative;transition:.15s}
-a.card:hover{transform:translateY(-3px);border-color:var(--acc2)}
-.ico{width:48px;height:48px;border-radius:14px;background:var(--accsoft);display:grid;place-items:center;font-size:24px}
-.t{font-weight:700;font-size:17px;padding-right:30px}.d{color:var(--ink2);font-size:14px;flex:1}
-.m{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
-.tag{background:var(--accsoft);color:var(--acc);border-radius:999px;padding:2px 10px;font-weight:700}
-.go{margin-left:auto;background:var(--acc);color:#fff;border-radius:12px;padding:8px 16px;font-weight:700;font-size:14px}
-a.card:hover .go{background:var(--acc2);color:#0e1913}
-.none{color:var(--muted);padding:30px 0}
-@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:fixed;left:-290px;width:270px;z-index:20;transition:.2s}aside.open{left:0}.burger{display:inline-flex}.in{padding:18px}.top{padding:12px 16px}h1{font-size:26px}.search{min-width:0;flex:1}}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}.lock{font-size:13px;margin-left:6px}
+:root{--bg:#f4f6f3;--surface:#fff;--ink:#17201a;--ink2:#566159;--line:#dde3da;--green:#4c8a14;--leaf:#8fcf3c;--pine:#10231a;--soft:#e9f3dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c120f;--surface:#141c17;--ink:#edf2ec;--ink2:#a4aea6;--line:#263029;--green:#8fcf3c;--pine:#16281e;--soft:#1e2e17}}
+:root[data-theme="dark"]{--bg:#0c120f;--surface:#141c17;--ink:#edf2ec;--ink2:#a4aea6;--line:#263029;--green:#8fcf3c;--pine:#16281e;--soft:#1e2e17}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Barlow",system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{background:var(--pine);color:#eef4ec;position:relative;padding:18px 0 34px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:4px;background:repeating-linear-gradient(90deg,var(--leaf) 0 34px,transparent 34px 58px);opacity:.75}
+.bar{display:flex;align-items:center;gap:16px}
+.lw{position:relative;width:176px;background:#f6f8f3;border-radius:12px;padding:7px 8px 4px}.lg{width:100%;display:block}
+.hat{position:absolute;left:56%;top:-2%;width:16%;transform:rotate(10deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}.hat.h2{left:15%;top:8%;width:10%;transform:rotate(-12deg)}
+.hoy{margin-left:auto;text-align:right;color:#a9bcae;font-size:14px}.hoy b{display:block;color:#eef4ec;font-weight:600;font-size:16px}
+#theme{background:none;border:1px solid rgba(255,255,255,.25);color:inherit;border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+h1{font:700 40px/1.1 "Barlow Condensed","Barlow",system-ui,sans-serif;margin:20px 0 12px}
+#q{width:100%;max-width:620px;border:2px solid transparent;border-radius:10px;padding:14px 18px;font:inherit;font-size:18px;background:#fff;color:#17201a}
+#q:focus{outline:0;border-color:var(--leaf)}
+.filters{display:flex;flex-wrap:wrap;gap:4px 22px;padding-top:18px;padding-bottom:2px;border-bottom:1px solid var(--line)}
+.filters button{background:none;border:0;border-bottom:3px solid transparent;padding:6px 0 10px;margin-bottom:-1px;font-family:inherit;font-size:16px;font-weight:500;color:var(--ink2);cursor:pointer}
+.filters button.on{color:var(--ink);border-bottom-color:var(--green);font-weight:700}.filters small{font-size:13px;margin-left:5px;opacity:.7}
+main{padding-top:8px;padding-bottom:30px}
+section{display:grid;grid-template-columns:210px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}section:last-child{border:0}
+h2{font:700 23px/1.15 "Barlow Condensed","Barlow",system-ui,sans-serif;margin:11px 0 0}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+a.row{display:grid;grid-template-columns:1fr 92px 30px;gap:14px;align-items:center;padding:13px 16px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}
+a.row:first-child{border-top:0}a.row:hover,a.row:focus-visible{background:var(--soft)}
+.t{display:block;font-weight:600;font-size:17px}.d{display:block;color:var(--ink2);font-size:14px}
+.u{color:var(--ink2);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.k{display:grid;place-items:center;color:var(--ink2)}.k.open{color:var(--green)}.k svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:-2px}
+.none{padding:40px 0;color:var(--ink2)}
+footer{color:var(--ink2);font-size:13px;text-align:center;padding:10px 0 30px}
+@media(max-width:720px){.wrap{padding:0 16px}h1{font-size:30px}.hoy{display:none}#theme{margin-left:auto}.lw{width:146px}section{grid-template-columns:1fr;gap:8px;padding:14px 0}h2{margin:0}a.row{grid-template-columns:1fr 24px}.u{display:none}
+.filters{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.sub{color:var(--ink2)}
 #mod{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:50}#mod.on{display:grid}
-#mod .b{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:340px;width:90%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#mod .b{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:340px;width:90%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 #mod input{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:14px 0 10px;text-align:center}
-#mod button{width:100%;padding:11px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:700 15px inherit;cursor:pointer}#mod .x{background:none;color:var(--muted);margin-top:6px;font-weight:400}#er{color:#d03b3b;min-height:20px;font-size:13px}
-</style></head><body><div id="mod"><div class="b"><div style="font-size:34px">🔒</div><h3 style="margin:6px 0">Acceso protegido</h3><div class="sub" style="margin:0">Ingresa el código para abrir este dashboard</div><input id="cod" type="password" placeholder="Código"><button id="ok">Entrar</button><div id="er"></div><button class="x" id="cx">Cancelar</button></div></div><canvas id="snow"></canvas><div class="app">
-<aside id="side"><div class="brand"><div class="lw"><img class="lg" alt="Logística Integra" src="/*LOGO*/"><svg class="hat" viewBox="0 0 100 90"><path d="M8 70 C20 20 55 5 88 18 C70 30 62 50 60 70 Z" fill="#d62828"/><path d="M4 66 Q40 82 92 66 Q96 80 88 84 Q40 96 6 82 Q-2 74 4 66Z" fill="#fff"/><circle cx="90" cy="18" r="10" fill="#fff"/></svg><svg class="hat h2" viewBox="0 0 100 90"><path d="M8 70 C20 20 55 5 88 18 C70 30 62 50 60 70 Z" fill="#d62828"/><path d="M4 66 Q40 82 92 66 Q96 80 88 84 Q40 96 6 82 Q-2 74 4 66Z" fill="#fff"/><circle cx="90" cy="18" r="10" fill="#fff"/></svg></div></div>
-<div class="sec">ELEGIR ÁREA</div><nav id="nav"></nav>
-<div class="side-foot"><div class="date"><span>FECHA SISTEMA</span><b id="hoy"></b></div><div class="ver">PORTAL DE DASHBOARDS · ® DN</div></div></aside>
-<main><div class="top"><button class="pill burger" id="bg">☰</button><div><div class="t1">LOGÍSTICA INTEGRA</div><div class="t2" id="crumb">INICIO</div></div><div class="sp"></div>
-<input class="search" id="q" type="search" placeholder="Buscar dashboard…"><span class="pill ok">● <span id="cnt"></span></span><button class="pill" id="theme">◐ Tema</button></div>
-<div class="in"><h1 id="hi"></h1><div class="sub" id="fecha"></div>
-<div class="box"><h3>¿Qué quieres consultar?</h3><p>Elige un área y verás sus dashboards. Puedes volver aquí desde cualquier dash con el botón «← Dashboards».</p><div class="chips" id="chips"></div></div>
-<div id="app"></div></div></main></div>
+#mod button{width:100%;padding:11px;border:0;border-radius:12px;background:#4c8a14;color:#fff;font:700 15px inherit;cursor:pointer}#mod .x{background:none;color:var(--ink2);margin-top:6px;font-weight:400}#er{color:#d03b3b;min-height:20px;font-size:13px}
+</style></head><body><div id="mod"><div class="b"><div style="font-size:34px">🔒</div><h3 style="margin:6px 0">Acceso protegido</h3><div class="sub" style="margin:0">Ingresa el código para abrir este dashboard</div><input id="cod" type="password" placeholder="Código"><button id="ok">Entrar</button><div id="er"></div><button class="x" id="cx">Cancelar</button></div></div><canvas id="snow"></canvas>
+<header><div class="wrap"><div class="bar"><div class="lw"><img class="lg" alt="Logística Integra" src="/*LOGO*/"><svg class="hat" viewBox="0 0 100 90"><path d="M8 70 C20 20 55 5 88 18 C70 30 62 50 60 70 Z" fill="#d62828"/><path d="M4 66 Q40 82 92 66 Q96 80 88 84 Q40 96 6 82 Q-2 74 4 66Z" fill="#fff"/><circle cx="90" cy="18" r="10" fill="#fff"/></svg><svg class="hat h2" viewBox="0 0 100 90"><path d="M8 70 C20 20 55 5 88 18 C70 30 62 50 60 70 Z" fill="#d62828"/><path d="M4 66 Q40 82 92 66 Q96 80 88 84 Q40 96 6 82 Q-2 74 4 66Z" fill="#fff"/><circle cx="90" cy="18" r="10" fill="#fff"/></svg></div><div class="hoy"><span id="hi"></span><b id="fecha"></b></div><button id="theme">Cambiar tema</button></div>
+<h1>¿Qué quieres consultar?</h1><input id="q" type="search" placeholder="Buscar: fletes, renta…" aria-label="Buscar dashboard"></div></header>
+<div class="wrap"><nav class="filters" id="nav" aria-label="Áreas"></nav></div>
+<main class="wrap" id="app"></main>
+<footer>Portal de dashboards ® DN</footer>
 <script>
 const D=/*DATA*/null;let area="Todas",q="";
-const IC={"Todas":"🏠","Finanzas":"📊","Operaciones":"🚚","Presupuesto 2027":"🎯","Renta e impuestos":"🧾","Otros":"🗂️","Almacenamiento y flota":"📦","Comercial":"🤝","Financiero":"💰","HSEQ":"🦺","Mensajería":"✉️","Seguridad":"🛡️","Talento humano":"👥","Tecnología e infraestructura":"💻"};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $=i=>document.getElementById(i);
+const norm=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const now=new Date(),h=now.getHours();
-$("hi").textContent=(h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches")+" 🎄";
-const f=now.toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-$("fecha").textContent=f.charAt(0).toUpperCase()+f.slice(1)+" · "+D.items.length+" dashboards en "+D.areas.length+" áreas";
-$("hoy").textContent=now.toLocaleDateString("es-CO");
+$("hi").textContent=h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches";
+const f=now.toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long"});
+$("fecha").textContent=f.charAt(0).toUpperCase()+f.slice(1);
+const LOCK='<svg viewBox="0 0 24 24" aria-label="Pide código"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const GO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const upd=x=>x?new Date(x+"T12:00").toLocaleDateString("es-CO",{day:"numeric",month:"short"}):"";
 const count=a=>a==="Todas"?D.items.length:D.items.filter(c=>c.area===a).length;
-function menu(){const L=["Todas",...D.areas];
- $("nav").innerHTML=L.map(a=>`<button data-a="${a}" class="${a===area?'on':''}"><span class="ic">${IC[a]||"📁"}</span>${a==="Todas"?"Todos":a}<span class="n">${count(a)}</span></button>`).join("");
- $("chips").innerHTML=L.map(a=>`<button data-a="${a}" class="${a===area?'on':''}">${IC[a]||""} ${a==="Todas"?"Todos":a}</button>`).join("");
- document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{area=b.dataset.a;$("side").classList.remove("open");menu();draw();window.scrollTo(0,0)});
- $("crumb").textContent=(area==="Todas"?"INICIO":area.toUpperCase());$("cnt").textContent=count(area)+" dashboards";}
-function card(c){return `<a class="card" href="${c.href}" ${c.prot?'data-p="1"':""}><div class="ico">${IC[c.area]||"📁"}</div><div class="t">${esc(c.titulo)}</div><div class="d">${esc(c.desc)}</div><div class="m"><span class="tag">${esc(c.tag)}</span><span>${c.upd?"Act. "+c.upd:""}</span><span class="go">${c.prot&&!unlocked(c)?"🔒 ":""}Abrir →</span></div></a>`}
-function draw(){const s=q.toLowerCase();
- const it=D.items.filter(c=>(area==="Todas"||c.area===area)&&(!s||(c.titulo+" "+c.desc+" "+c.tag+" "+c.area).toLowerCase().includes(s)));
- let o="";if(!it.length)o=`<div class="none">Sin resultados.</div>`;
- else if(area==="Todas"||s){D.areas.forEach(a=>{const x=it.filter(c=>c.area===a);if(x.length)o+=`<h2 class="a">${IC[a]||""} ${a}</h2><div class="grid">${x.map(card).join("")}</div>`})}
- else o=`<div class="grid">${it.map(card).join("")}</div>`;
- $("app").innerHTML=o;bindLocks();}
-
+function menu(){$("nav").innerHTML=["Todas",...D.areas].map(a=>`<button data-a="${esc(a)}" aria-pressed="${a===area}" class="${a===area?'on':''}">${a==="Todas"?"Todos":esc(a)}<small>${count(a)}</small></button>`).join("");
+ document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{area=b.dataset.a;menu();draw()});}
+function card(c){const locked=c.prot&&!unlocked(c);
+ return `<a class="row" href="${c.href}" ${c.prot?'data-p="1"':""}><span><span class="t">${esc(c.titulo)}</span><span class="d">${esc(c.desc)}</span></span><span class="u">${upd(c.upd)}</span><span class="k${locked?'':' open'}">${locked?LOCK:GO}</span></a>`}
+function draw(){const s=norm(q);
+ const it=D.items.filter(c=>s?norm(c.titulo+" "+c.desc+" "+c.tag+" "+c.area).includes(s):area==="Todas"||c.area===area);
+ let o="";D.areas.forEach(a=>{const x=it.filter(c=>c.area===a);if(x.length)o+=`<section><h2>${esc(a)}</h2><div class="list">${x.map(card).join("")}</div></section>`});
+ $("app").innerHTML=o||`<div class="none">Ningún dashboard coincide con «${esc(q)}». Prueba con el nombre de un área.</div>`;bindLocks();}
 let pend=null;
 let OPEN={};try{OPEN=JSON.parse(sessionStorage.getItem("areacodes")||"{}")}catch(e){}
 const unlocked=c=>{if(D.gate)return !!(c&&OPEN[c.href]);try{return !!sessionStorage.getItem("dashcode")}catch(e){return false}};
@@ -101,9 +85,9 @@ async function tryCode(){const v=$("cod").value;$("er").textContent="Verificando
   if(pend&&OPEN[pend]){try{sessionStorage.setItem("dashcode",OPEN[pend])}catch(e){}location.href=pend}return}
  try{if(await dec(v,D.verif)==="ok"){try{sessionStorage.setItem("dashcode",v)}catch(e){}$("mod").classList.remove("on");location.href=pend;return}}catch(e){}
  $("er").textContent="Código incorrecto";}
-function bindLocks(){document.querySelectorAll("a.card[data-p]").forEach(a=>a.onclick=e=>{const h=a.getAttribute("href");if(D.gate){if(OPEN[h]){try{sessionStorage.setItem("dashcode",OPEN[h])}catch(e){}return}}else if(unlocked())return;e.preventDefault();pend=a.getAttribute("href");$("cod").value="";$("er").textContent="";$("mod").classList.add("on");$("cod").focus();});}
+function bindLocks(){document.querySelectorAll("a.row[data-p]").forEach(a=>a.onclick=e=>{const h=a.getAttribute("href");if(D.gate){if(OPEN[h]){try{sessionStorage.setItem("dashcode",OPEN[h])}catch(e){}return}}else if(unlocked())return;e.preventDefault();pend=a.getAttribute("href");$("cod").value="";$("er").textContent="";$("mod").classList.add("on");$("cod").focus();});}
 $("ok").onclick=tryCode;$("cod").onkeydown=e=>{if(e.key==="Enter")tryCode()};$("cx").onclick=()=>$("mod").classList.remove("on");
-$("q").oninput=e=>{q=e.target.value;draw()};$("bg").onclick=()=>$("side").classList.toggle("open");
+$("q").oninput=e=>{q=e.target.value;draw()};
 $("theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark";};
 menu();draw();
 if(D.gate&&!Object.keys(OPEN).length){
