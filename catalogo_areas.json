@@ -1,0 +1,72 @@
+{
+ "areas": [
+  "Almacenamiento y flota",
+  "Comercial",
+  "Financiero",
+  "HSEQ",
+  "Mensajería",
+  "Operaciones",
+  "Seguridad",
+  "Talento humano",
+  "Tecnología e infraestructura"
+ ],
+ "dashes": {
+  "integra-almacenamiento-flota": {
+   "area": "Almacenamiento y flota",
+   "titulo": "Presupuesto vs Ejecución 2026 · Almacenamiento y flota",
+   "desc": "Presupuesto contra real del área de Almacenamiento y flota: cuentas, meses y saldos.",
+   "tag": "Acumulado"
+  },
+  "integra-comercial": {
+   "area": "Comercial",
+   "titulo": "Presupuesto vs Ejecución 2026 · Comercial",
+   "desc": "Presupuesto contra real del área de Comercial: cuentas, meses y saldos.",
+   "tag": "Acumulado"
+  },
+  "integra-financiero": {
+   "area": "Financiero",
+   "titulo": "Presupuesto vs Ejecución 2026 · Financiero",
+   "desc": "Presupuesto contra real del área de Financiero: cuentas, meses y saldos.",
+   "tag": "Acumulado"
+  },
+  "integra-hseq": {
+   "area": "HSEQ",
+   "titulo": "Presupuesto vs Ejecución 2026 · HSEQ",
+   "desc": "Presupuesto contra real del área de HSEQ: cuentas, meses y saldos.",
+   "tag": "Acumulado"
+  },
+  "integra-mensajeria": {
+   "area": "Mensajería",
+   "titulo": "Presupuesto vs Ejecución 2026 · Mensajería",
+   "desc": "Presupuesto contra real del área de Mensajería: cuentas, meses y saldos.",
+   "tag": "Acumulado"
+  },
+  "integra-operaciones": {
+   "area": "Operaciones",
+   "titulo": "Presupuesto vs Ejecución 2026 · Operaciones",
+   "desc": "Presupuesto contra real del área de Operaciones: cuentas, meses y saldos.",
+   "tag": "Acumulado"
+  },
+  "integra-seguridad": {
+   "area": "Seguridad",
+   "titulo": "Presupuesto vs Ejecución 2026 · Seguridad",
+   "desc": "Presupuesto contra real del área de Seguridad: cuentas, meses y saldos.",
+   "tag": "Acumulado"
+  },
+  "integra-talento-humano": {
+   "area": "Talento humano",
+   "titulo": "Presupuesto vs Ejecución 2026 · Talento humano",
+   "desc": "Presupuesto contra real del área de Talento humano: cuentas, meses y saldos.",
+   "tag": "Acumulado"
+  },
+  "integra-tecnologia": {
+   "area": "Tecnología e infraestructura",
+   "titulo": "Presupuesto vs Ejecución 2026 · Tecnología e infraestructura",
+   "desc": "Presupuesto contra real del área de Tecnología e infraestructura: cuentas, meses y saldos.",
+   "tag": "Acumulado"
+  }
+ },
+ "abiertos": [
+  "portal-areas"
+ ]
+}
