@@ -50,7 +50,7 @@ a.card:hover .go{background:var(--acc2);color:#0e1913}
 #mod input{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:14px 0 10px;text-align:center}
 #mod button{width:100%;padding:11px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:700 15px inherit;cursor:pointer}#mod .x{background:none;color:var(--muted);margin-top:6px;font-weight:400}#er{color:#d03b3b;min-height:20px;font-size:13px}
 </style></head><body><div id="mod"><div class="b"><div style="font-size:34px">🔒</div><h3 style="margin:6px 0">Acceso protegido</h3><div class="sub" style="margin:0">Ingresa el código para abrir este dashboard</div><input id="cod" type="password" placeholder="Código"><button id="ok">Entrar</button><div id="er"></div><button class="x" id="cx">Cancelar</button></div></div><canvas id="snow"></canvas><div class="app">
-<aside id="side"><div class="brand"><div class="lw"><img class="lg" alt="Logística Integra" src="/*LOGO*/"><svg class="hat" viewBox="0 0 100 90"><path d="M8 70 C20 20 55 5 88 18 C70 30 62 50 60 70 Z" fill="#d62828"/><path d="M4 66 Q40 82 92 66 Q96 80 88 84 Q40 96 6 82 Q-2 74 4 66Z" fill="#fff"/><circle cx="90" cy="18" r="10" fill="#fff"/></svg><svg class="hat h2" viewBox="0 0 100 90"><path d="M8 70 C20 20 55 5 88 18 C70 30 62 50 60 70 Z" fill="#d62828"/><path d="M4 66 Q40 82 92 66 Q96 80 88 84 Q40 96 6 82 Q-2 74 4 66Z" fill="#fff"/><circle cx="90" cy="18" r="10" fill="#fff"/></svg></div></div>
+<aside id="side"><div class="brand"><div class="lw"><img class="lg" alt="Logística Integra" src="/*LOGO*/"><svg class="hat" viewBox="0 0 100 90"><path d="M50 8 L80 80 Q50 90 20 80 Z" fill="#6c3fc5"/><path d="M39 34 L63 40 M30 57 L72 68" stroke="#f4c430" stroke-width="7"/><circle cx="50" cy="9" r="9" fill="#f4c430"/></svg><svg class="hat h2" viewBox="0 0 100 90"><path d="M50 8 L80 80 Q50 90 20 80 Z" fill="#6c3fc5"/><path d="M39 34 L63 40 M30 57 L72 68" stroke="#f4c430" stroke-width="7"/><circle cx="50" cy="9" r="9" fill="#f4c430"/></svg></div></div>
 <div class="sec">ELEGIR ÁREA</div><nav id="nav"></nav>
 <div class="side-foot"><div class="date"><span>FECHA SISTEMA</span><b id="hoy"></b></div><div class="ver">PORTAL DE DASHBOARDS · ® DN</div></div></aside>
 <main><div class="top"><button class="pill burger" id="bg">☰</button><div><div class="t1">LOGÍSTICA INTEGRA</div><div class="t2" id="crumb">INICIO</div></div><div class="sp"></div>
@@ -64,7 +64,7 @@ const IC={"Todas":"🏠","Finanzas":"📊","Operaciones":"🚚","Presupuesto 202
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $=i=>document.getElementById(i);
 const now=new Date(),h=now.getHours();
-$("hi").textContent=(h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches")+" 🎄";
+$("hi").textContent=(h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches")+" 🎉";
 const f=now.toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 $("fecha").textContent=f.charAt(0).toUpperCase()+f.slice(1)+" · "+D.items.length+" dashboards en "+D.areas.length+" áreas";
 $("hoy").textContent=now.toLocaleDateString("es-CO");
@@ -112,9 +112,10 @@ if(D.gate&&!Object.keys(OPEN).length){
    if(n){try{sessionStorage.setItem("areacodes",JSON.stringify(OPEN))}catch(e){}draw();return}}
   pend=null;$("er").textContent="";$("mod").classList.add("on");setTimeout(()=>$("cod").focus(),50)})()}
 (function(){const c=$("snow"),x=c.getContext("2d");if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-let W,H,F=[];const N=70;
+let W,H,P=[],n=0;const C=["244,196,48","108,63,197","230,70,120","40,170,200","95,160,31"];
 function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);
-for(let i=0;i<N;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.8,v:Math.random()*.5+.25,s:Math.random()*Math.PI*2,a:Math.random()*.35+.15});
-function t(){x.clearRect(0,0,W,H);F.forEach(f=>{f.y+=f.v;f.s+=.01;f.x+=Math.sin(f.s)*.35;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}
- x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle="rgba(150,190,240,"+(f.a+.2)+")";x.shadowColor="rgba(160,190,255,.5)";x.shadowBlur=3;x.fill()});requestAnimationFrame(t)}t();})();
+function t(){x.clearRect(0,0,W,H);
+ if(n--<=0){n=70+Math.random()*60;const cx=W*(.1+Math.random()*.8),cy=H*(.08+Math.random()*.4),k=C[Math.random()*C.length|0];
+  for(let i=0;i<36;i++){const a=i/36*Math.PI*2,v=1+Math.random()*1.6;P.push({x:cx,y:cy,u:Math.cos(a)*v,v:Math.sin(a)*v,l:1,k})}}
+ P=P.filter(p=>{p.x+=p.u;p.y+=p.v;p.v+=.02;p.u*=.98;p.v*=.98;p.l-=.013;if(p.l<=0)return false;x.beginPath();x.arc(p.x,p.y,2,0,6.283);x.fillStyle="rgba("+p.k+","+p.l*.7+")";x.fill();return true});requestAnimationFrame(t)}t();})();
 </script></body></html>
