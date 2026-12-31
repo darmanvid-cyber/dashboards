@@ -49,9 +49,9 @@ a.card:hover .go{background:var(--acc2);color:#0e1913}
 #mod .b{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:340px;width:90%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 #mod input{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:14px 0 10px;text-align:center}
 #mod button{width:100%;padding:11px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:700 15px inherit;cursor:pointer}#mod .x{background:none;color:var(--muted);margin-top:6px;font-weight:400}#er{color:#d03b3b;min-height:20px;font-size:13px}
-body.fiesta .box{background:linear-gradient(120deg,#8b46ff,#ff2e88 55%,#ff7a1a)!important;border:0!important}body.fiesta .box h3,body.fiesta .box p{color:#fff!important}
-body.fiesta .card{border-top:5px solid #8b46ff!important}body.fiesta .card:nth-child(4n+2){border-top-color:#ff2e88!important}body.fiesta .card:nth-child(4n+3){border-top-color:#00c2ff!important}body.fiesta .card:nth-child(4n){border-top-color:#ffcb05!important}
-body.fiesta h1{background:linear-gradient(90deg,#8b46ff,#ff2e88,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.fiesta .box{background:linear-gradient(120deg,#6f5410,#a8871f 45%,#80848f)!important;border:0!important}body.fiesta .box h3,body.fiesta .box p{color:#fff!important}
+body.fiesta .card{border-top:5px solid #d4af37!important}body.fiesta .card:nth-child(4n+2){border-top-color:#c0c4d0!important}body.fiesta .card:nth-child(4n+3){border-top-color:#e8e8f0!important}body.fiesta .card:nth-child(4n){border-top-color:#fff1a8!important}
+body.fiesta h1{background:linear-gradient(90deg,#d4af37,#c0c4d0,#ffd700);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style></head><body><div id="mod"><div class="b"><div style="font-size:34px">🔒</div><h3 style="margin:6px 0">Acceso protegido</h3><div class="sub" style="margin:0">Ingresa el código para abrir este dashboard</div><input id="cod" type="password" placeholder="Código"><button id="ok">Entrar</button><div id="er"></div><button class="x" id="cx">Cancelar</button></div></div><canvas id="snow"></canvas><div class="app">
 <aside id="side"><div class="brand"><div class="lw"><img class="lg" alt="Logística Integra" src="/*LOGO*/"></div></div>
 <div class="sec">ELEGIR ÁREA</div><nav id="nav"></nav>
@@ -67,7 +67,7 @@ const IC={"Todas":"🏠","Finanzas":"📊","Operaciones":"🚚","Presupuesto 202
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $=i=>document.getElementById(i);
 const now=new Date(),h=now.getHours();document.body.classList.toggle("fiesta",now<new Date(2027,0,12));
-$("hi").textContent=(h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches")+(now<new Date(2027,0,12)?" 🎉":"");
+$("hi").textContent=(h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches")+(now<new Date(2027,0,12)?" ✨":"");
 const f=now.toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 $("fecha").textContent=f.charAt(0).toUpperCase()+f.slice(1)+" · "+D.items.length+" dashboards en "+D.areas.length+" áreas";
 $("hoy").textContent=now.toLocaleDateString("es-CO");
