@@ -3,7 +3,8 @@ Quita el tema navideño si estaba. Uso: python3 poner_anio_nuevo.py archivo.html
 import re, sys
 B = "<!--anionuevo-->"; E = "<!--/anionuevo-->"
 JS = r"""<script>(function(){if(document.getElementById("ny-fx"))return;
-var HOY=new Date();if(HOY>=new Date(2027,0,12))return;
+var HOY=new Date();if(HOY>=new Date(2027,1,1)){meses(HOY.getMonth(),HOY.getDate());return}
+if(HOY>=new Date(2027,0,12))return;
 if(HOY>=new Date(2027,0,1)){reyes();return}
 function reyes(){
  var d=document,calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -51,6 +52,10 @@ x.save();x.translate(f.x,f.y);x.rotate(f.s);x.fillStyle=f.k;x.fillRect(-f.w/2,-2
 P=P.filter(function(p){p.x+=p.u;p.y+=p.v;p.v+=.025;p.u*=.975;p.v*=.975;p.l-=.012;if(p.l<=0)return false;x.globalAlpha=p.l*.9;x.fillStyle=p.k;x.beginPath();x.arc(p.x,p.y,3,0,6.283);x.fill();x.fillRect(p.x-p.u*3,p.y-p.v*3,1.5,1.5);return true});
 x.globalAlpha=1;requestAnimationFrame(t)})();
 })();</script>"""
+
+import os
+_M = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "meses.js"), encoding="utf-8").read()
+JS = JS.replace("var HOY=new Date();", _M + "var HOY=new Date();", 1)
 
 def poner(s):
     for a, b in (("<!--navidad-->", "<!--/navidad-->"), (B, E)):
