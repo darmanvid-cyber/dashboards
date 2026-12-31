@@ -19,6 +19,7 @@ function reyes(){
  el("div","ny-msg","position:fixed;right:14px;bottom:56px;z-index:9998;padding:10px 20px;border-radius:999px;font:800 18px system-ui,sans-serif;color:#fff;background:linear-gradient(90deg,#1b2a6b,#6a3fb5,#c9913f);box-shadow:0 6px 22px rgba(255,213,74,.45);text-shadow:0 1px 3px rgba(0,0,0,.45)").textContent="👑 ¡Felices Reyes! ⭐";
  var h=el("div","ny-corona","position:absolute;z-index:9997;width:38px");h.innerHTML='<svg viewBox="0 0 60 44" width="100%"><path d="M4 40 L4 8 L18 22 L30 2 L42 22 L56 8 L56 40Z" fill="#ffd54a" stroke="#b8860b" stroke-width="2"/><circle cx="30" cy="30" r="5" fill="#c62828"/></svg>';
  function corona(){var L=[].slice.call(d.images).filter(function(i){var r=i.getBoundingClientRect();return r.width>=28&&r.width<=320&&r.height>=20&&r.top+scrollY<300})[0];if(!L||d.querySelector("img[data-nohat]")){h.style.display="none";return}var r=L.getBoundingClientRect();h.style.display="";h.style.left=(r.left+scrollX-8)+"px";h.style.top=Math.max(0,r.top+scrollY-20)+"px"}
+ guirnalda("corona",["#ffd54a","#c62828","#6a3fb5","#2e9e4f"]);
  corona();addEventListener("resize",corona);setInterval(corona,3000);
 }
 var C=["#ffd700","#e8e8f0","#d4af37","#c0c4d0","#fff1a8","#ffffff"];
