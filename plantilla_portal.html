@@ -49,8 +49,11 @@ a.card:hover .go{background:var(--acc2);color:#0e1913}
 #mod .b{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:340px;width:90%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 #mod input{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:14px 0 10px;text-align:center}
 #mod button{width:100%;padding:11px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:700 15px inherit;cursor:pointer}#mod .x{background:none;color:var(--muted);margin-top:6px;font-weight:400}#er{color:#d03b3b;min-height:20px;font-size:13px}
+.box{background:linear-gradient(120deg,#8b46ff,#ff2e88 55%,#ff7a1a)!important;border:0!important}.box h3,.box p{color:#fff!important}
+.card{border-top:5px solid #8b46ff!important}.card:nth-child(4n+2){border-top-color:#ff2e88!important}.card:nth-child(4n+3){border-top-color:#00c2ff!important}.card:nth-child(4n){border-top-color:#ffcb05!important}
+h1{background:linear-gradient(90deg,#8b46ff,#ff2e88,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style></head><body><div id="mod"><div class="b"><div style="font-size:34px">🔒</div><h3 style="margin:6px 0">Acceso protegido</h3><div class="sub" style="margin:0">Ingresa el código para abrir este dashboard</div><input id="cod" type="password" placeholder="Código"><button id="ok">Entrar</button><div id="er"></div><button class="x" id="cx">Cancelar</button></div></div><canvas id="snow"></canvas><div class="app">
-<aside id="side"><div class="brand"><div class="lw"><img class="lg" alt="Logística Integra" src="/*LOGO*/"><svg class="hat" viewBox="0 0 100 90"><path d="M50 8 L80 80 Q50 90 20 80 Z" fill="#6c3fc5"/><path d="M39 34 L63 40 M30 57 L72 68" stroke="#f4c430" stroke-width="7"/><circle cx="50" cy="9" r="9" fill="#f4c430"/></svg><svg class="hat h2" viewBox="0 0 100 90"><path d="M50 8 L80 80 Q50 90 20 80 Z" fill="#6c3fc5"/><path d="M39 34 L63 40 M30 57 L72 68" stroke="#f4c430" stroke-width="7"/><circle cx="50" cy="9" r="9" fill="#f4c430"/></svg></div></div>
+<aside id="side"><div class="brand"><div class="lw"><img class="lg" alt="Logística Integra" src="/*LOGO*/"></div></div>
 <div class="sec">ELEGIR ÁREA</div><nav id="nav"></nav>
 <div class="side-foot"><div class="date"><span>FECHA SISTEMA</span><b id="hoy"></b></div><div class="ver">PORTAL DE DASHBOARDS · ® DN</div></div></aside>
 <main><div class="top"><button class="pill burger" id="bg">☰</button><div><div class="t1">LOGÍSTICA INTEGRA</div><div class="t2" id="crumb">INICIO</div></div><div class="sp"></div>
@@ -111,11 +114,4 @@ if(D.gate&&!Object.keys(OPEN).length){
   if(sc){let n=0;for(const c of D.items){try{if(c.verif&&await dec(sc,c.verif)==="ok"){OPEN[c.href]=sc;n++}}catch(e){}}
    if(n){try{sessionStorage.setItem("areacodes",JSON.stringify(OPEN))}catch(e){}draw();return}}
   pend=null;$("er").textContent="";$("mod").classList.add("on");setTimeout(()=>$("cod").focus(),50)})()}
-(function(){const c=$("snow"),x=c.getContext("2d");if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-let W,H,P=[],n=0;const C=["244,196,48","108,63,197","230,70,120","40,170,200","95,160,31"];
-function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);
-function t(){x.clearRect(0,0,W,H);
- if(n--<=0){n=70+Math.random()*60;const cx=W*(.1+Math.random()*.8),cy=H*(.08+Math.random()*.4),k=C[Math.random()*C.length|0];
-  for(let i=0;i<36;i++){const a=i/36*Math.PI*2,v=1+Math.random()*1.6;P.push({x:cx,y:cy,u:Math.cos(a)*v,v:Math.sin(a)*v,l:1,k})}}
- P=P.filter(p=>{p.x+=p.u;p.y+=p.v;p.v+=.02;p.u*=.98;p.v*=.98;p.l-=.013;if(p.l<=0)return false;x.beginPath();x.arc(p.x,p.y,2,0,6.283);x.fillStyle="rgba("+p.k+","+p.l*.7+")";x.fill();return true});requestAnimationFrame(t)}t();})();
 </script></body></html>
